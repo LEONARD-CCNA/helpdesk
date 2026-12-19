@@ -256,11 +256,13 @@ class WebTest {
 
     @Test
     void wrongPasswordsLockTheAccountAtTheLoginPage() throws Exception {
+        // Its own account: the lock lasts 15 minutes and the app is shared by every test in this class.
+        TestSupport.user(db, "locked@example.co.ke", Role.REQUESTER);
         Browser b = new Browser();
         for (int i = 0; i < 5; i++) {
-            assertEquals(401, b.login("lucy@example.co.ke", "wrong" + i).statusCode());
+            assertEquals(401, b.login("locked@example.co.ke", "wrong" + i).statusCode());
         }
-        HttpResponse<String> r = b.login("lucy@example.co.ke", TestSupport.PASSWORD);
+        HttpResponse<String> r = b.login("locked@example.co.ke", TestSupport.PASSWORD);
         assertEquals(401, r.statusCode());
         assertTrue(r.body().contains("Too many wrong passwords"));
     }

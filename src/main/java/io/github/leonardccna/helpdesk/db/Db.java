@@ -48,6 +48,8 @@ public final class Db implements AutoCloseable {
         cfg.setPoolName("helpdesk");
         cfg.setMaximumPoolSize(10);
         cfg.setConnectionTimeout(10_000);
+        // At startup, keep trying for a minute: in Docker the database often finishes starting after the app.
+        cfg.setInitializationFailTimeout(60_000);
         return new Db(new HikariDataSource(cfg));
     }
 
