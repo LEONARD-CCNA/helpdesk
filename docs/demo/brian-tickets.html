@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My tickets | HelpDesk</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/demo.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="static-banner"><p>This is a saved copy of HelpDesk with demo data, so buttons and forms don't do anything. <a href="../index.html">Read about the project</a> or <a href="https://github.com/LEONARD-CCNA/helpdesk#run-it">run it yourself</a>.</p><p class="static-roles">Viewing as Brian from Finance, who raises tickets. Switch to <a href="index.html">Wanjiru, an IT agent</a>.</p></div>
+<a class="skip" href="#">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="brian-tickets.html"><svg class="mark-svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v4a4 4 0 0 0 0 8v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4a4 4 0 0 0 0-8z" fill="currentColor"/><path d="M12 10v12" stroke="#13202c" stroke-width="2" stroke-dasharray="2 2"/></svg><span>HelpDesk</span></a>
+    <nav class="nav" aria-label="Main"><a href="brian-tickets.html" aria-current="page">My tickets</a>
+<a href="brian-new.html">New ticket</a></nav>
+    <div class="who">
+      <span class="who-name">Brian Mwangi<small>Staff</small></span>
+      <a href="#">Password</a>
+      <form method="post" action="#"><input type="hidden" name="_csrf" value="GAXgkSYlE_3-Kl_NGaq-PXq_6eFAHT6ttfz8cEcsfkE"><button type="button" class="linkish">Log out</button></form>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<div class="head">
+  <h1>My tickets</h1>
+  <p class="head-meta">5 tickets</p>
+</div>
+<form class="filters" method="get" action="#" role="search">
+  <label class="f-q"><span>Search</span><input type="search" name="q" value="" placeholder="Subject, description, name or HD-number"></label>
+  <label class="f"><span>Status</span><select name="status"><option value="">Still to do</option>
+<option value="new">New</option>
+<option value="open">Open</option>
+<option value="pending">Waiting on requester</option>
+<option value="resolved">Resolved</option>
+<option value="closed">Closed</option>
+<option value="all" selected>All</option></select></label><label class="f"><span>Priority</span><select name="priority"><option value="" selected>Any priority</option>
+<option value="urgent">Urgent</option>
+<option value="high">High</option>
+<option value="normal">Normal</option>
+<option value="low">Low</option></select></label><label class="f"><span>Order</span><select name="sort"><option value="" selected>Due first</option>
+<option value="newest">Newest first</option>
+<option value="updated">Recently updated</option></select></label>
+  <button type="button" class="btn">Show</button>
+</form>
+<div class="table-wrap"><table class="tickets">
+  <thead><tr><th scope="col">Ticket</th><th scope="col">Subject</th><th scope="col">Priority</th>
+  <th scope="col">Status</th><th scope="col">Time to resolve</th><th scope="col">Updated</th></tr></thead>
+  <tbody><tr class="row-on-track">
+  <td class="t-num"><a href="brian-ticket-18.html">HD-18</a></td>
+  <td class="t-subj"><a href="brian-ticket-18.html">Laptop trackpad is lifting up and the laptop wobbles</a><span class="t-who">Hardware</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-open">Open</span></td>
+  
+  <td class="t-sla"><span class="sla sla-on-track"><span class="runway" aria-hidden="true"><span class="w4"></span></span><span class="sla-text">2 days 3 h left</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-18 09:55" title="Today 09:55">4 h ago</time></td>
+</tr>
+<tr class="row-paused">
+  <td class="t-num"><a href="brian-ticket-24.html">HD-24</a></td>
+  <td class="t-subj"><a href="brian-ticket-24.html">M-Pesa statement export shows strange characters in Excel</a><span class="t-who">Software</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-pending">Waiting on requester</span></td>
+  
+  <td class="t-sla"><span class="sla sla-paused"><span class="runway" aria-hidden="true"><span class="w1"></span></span><span class="sla-text">Clock stopped, 2 days 7 h left</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-16 11:10" title="Wed 16 Dec, 11:10">2 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="brian-ticket-14.html">HD-14</a></td>
+  <td class="t-subj"><a href="brian-ticket-14.html">Outlook asks for my password every few minutes</a><span class="t-who">Email</span></td>
+  <td><span class="pri pri-high">High</span></td>
+  <td><span class="st st-resolved">Resolved</span></td>
+  
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-16 16:00" title="Wed 16 Dec, 16:00">1 day ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="brian-ticket-1.html">HD-1</a></td>
+  <td class="t-subj"><a href="brian-ticket-1.html">Monthly payroll report won&#39;t export to PDF</a><span class="t-who">Software</span></td>
+  <td><span class="pri pri-high">High</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-11-23 12:40" title="Mon 23 Nov, 12:40">25 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="brian-ticket-9.html">HD-9</a></td>
+  <td class="t-subj"><a href="brian-ticket-9.html">Second monitor flickers</a><span class="t-who">Hardware</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-09 18:40" title="Wed 9 Dec, 18:40">8 days ago</time></td>
+</tr></tbody>
+</table></div>
+
+</main>
+</body>
+</html>

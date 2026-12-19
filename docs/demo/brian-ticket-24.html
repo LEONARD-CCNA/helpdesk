@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HD-24 M-Pesa statement export shows strange characters in Excel | HelpDesk</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/demo.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="static-banner"><p>This is a saved copy of HelpDesk with demo data, so buttons and forms don't do anything. <a href="../index.html">Read about the project</a> or <a href="https://github.com/LEONARD-CCNA/helpdesk#run-it">run it yourself</a>.</p><p class="static-roles">Viewing as Brian from Finance, who raises tickets. Switch to <a href="index.html">Wanjiru, an IT agent</a>.</p></div>
+<a class="skip" href="#">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="brian-tickets.html"><svg class="mark-svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v4a4 4 0 0 0 0 8v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4a4 4 0 0 0 0-8z" fill="currentColor"/><path d="M12 10v12" stroke="#13202c" stroke-width="2" stroke-dasharray="2 2"/></svg><span>HelpDesk</span></a>
+    <nav class="nav" aria-label="Main"><a href="brian-tickets.html" aria-current="page">My tickets</a>
+<a href="brian-new.html">New ticket</a></nav>
+    <div class="who">
+      <span class="who-name">Brian Mwangi<small>Staff</small></span>
+      <a href="#">Password</a>
+      <form method="post" action="#"><input type="hidden" name="_csrf" value="GAXgkSYlE_3-Kl_NGaq-PXq_6eFAHT6ttfz8cEcsfkE"><button type="button" class="linkish">Log out</button></form>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<div class="head ticket-head">
+  <p class="crumbs"><a href="brian-tickets.html">My tickets</a></p>
+  <h1><span class="num">HD-24</span> M-Pesa statement export shows strange characters in Excel</h1>
+  <p class="head-meta"><span class="st st-pending">Waiting on requester</span> <span class="pri pri-normal">Normal</span> <span>Raised by Brian Mwangi (Finance), Wed 16 Dec, 09:40</span></p>
+</div>
+<div class="ticket">
+  <div class="ticket-main">
+    <section class="timeline" aria-label="Conversation"><article class="msg msg-first">
+  <header><strong>Brian Mwangi</strong> <time datetime="2026-12-16 09:40">Wed 16 Dec, 09:40</time></header>
+  <div class="body">When I open the M-Pesa business statement CSV in Excel, names show as Ã© and similar. The amounts are fine.</div>
+</article>
+<article class="msg msg-it" id="c38">
+  <header><strong>Wanjiru Kamau</strong> <span class="tag tag-it">IT</span> <time datetime="2026-12-16 11:10">Wed 16 Dec, 11:10</time></header>
+  <div class="body">Excel is guessing the wrong character set. Instead of double-clicking the file, open Excel, choose Data, From Text/CSV, pick the file and set the origin to UTF-8. Does that fix the names?</div>
+</article></section>
+    <form class="reply" method="post" action="#">
+  <input type="hidden" name="_csrf" value="GAXgkSYlE_3-Kl_NGaq-PXq_6eFAHT6ttfz8cEcsfkE">
+  <label class="reply-label" for="body">Add a reply</label>
+  <textarea id="body" name="body" rows="6" maxlength="10000" required></textarea>
+  
+  <div class="reply-foot">
+    <p class="hint">IT is waiting for your answer; replying sends it back to them.</p>
+    <button type="button" class="btn btn-primary">Send</button>
+  </div>
+</form>
+  </div>
+  <aside class="ticket-side"><section class="box sla-box">
+  <h2>Time to resolve</h2>
+  <span class="sla sla-paused"><span class="runway" aria-hidden="true"><span class="w1"></span></span><span class="sla-text">Clock stopped, 2 days 7 h left</span></span>
+  <dl class="facts">
+    <dt>Target</dt><dd>3 days of working time (Normal)</dd>
+    <dt>Due</dt><dd>Mon 21 Dec, 09:40</dd>
+    <dt>First reply</dt><dd>Wed 16 Dec, 11:10</dd>
+    
+  </dl>
+</section><section class="box">
+  <h2>Done with this?</h2>
+  <form method="post" action="#" class="stack">
+    <input type="hidden" name="_csrf" value="GAXgkSYlE_3-Kl_NGaq-PXq_6eFAHT6ttfz8cEcsfkE"><input type="hidden" name="version" value="2">
+    <button type="button" name="status" value="closed" class="btn">Close, I don&#39;t need help any more</button>
+  </form>
+</section><section class="box">
+  <h2>Details</h2>
+  <dl class="facts">
+    <dt>Category</dt><dd>Software</dd>
+    <dt>Assigned to</dt><dd>Wanjiru Kamau</dd>
+    <dt>Last update</dt><dd>Wed 16 Dec, 11:10</dd>
+  </dl>
+</section></aside>
+</div>
+</main>
+</body>
+</html>

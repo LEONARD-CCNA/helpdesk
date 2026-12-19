@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HelpDesk: IT tickets for a small office</title>
+<meta name="description" content="An IT help desk for a small office, with service targets that count only working hours. Java Servlets, Tomcat and MySQL.">
+<link rel="stylesheet" href="demo/static/app.css">
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="demo/static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="./"><svg class="mark-svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v4a4 4 0 0 0 0 8v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4a4 4 0 0 0 0-8z" fill="currentColor"/><path d="M12 10v12" stroke="#13202c" stroke-width="2" stroke-dasharray="2 2"/></svg><span>HelpDesk</span></a>
+    <nav class="nav" aria-label="Main"><a href="demo/">Demo</a><a href="https://github.com/LEONARD-CCNA/helpdesk">Code</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>IT tickets for a small office</h1>
+    <p>Staff raise problems and follow them in one place. IT works a queue sorted by what's due, against service targets that count only working hours, so a ticket raised at 16:30 on a Friday isn't overdue by Friday evening.</p>
+    <p>Built with Java 21, Jakarta Servlets on embedded Tomcat and MySQL, without a framework, and tested over HTTP the way a browser uses it.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="demo/">Click through the demo</a>
+      <a class="btn" href="https://github.com/LEONARD-CCNA/helpdesk">Read the code</a>
+    </div>
+  </section>
+  <div class="shots">
+    <figure><a href="demo/"><img src="images/dashboard.png" width="1280" height="760" alt="IT's dashboard: counts of new, open and overdue tickets, and the tickets that need attention with bars showing their time left"></a>
+      <figcaption>IT's dashboard: what needs attention first.</figcaption></figure>
+    <figure><a href="demo/ticket-15.html"><img src="images/ticket.png" width="1280" height="760" alt="An overdue urgent ticket with a reply from IT and an internal note only IT can see"></a>
+      <figcaption>A ticket as IT sees it, with an internal note.</figcaption></figure>
+    <figure><a href="demo/brian-ticket-18.html"><img src="images/requester.png" width="1280" height="760" alt="The same kind of ticket as the member of staff sees it, without IT's notes or controls"></a>
+      <figcaption>What the person who raised it sees.</figcaption></figure>
+    <figure><a href="demo/tickets.html"><img src="images/tickets.png" width="1280" height="760" alt="The ticket list with search, filters and a time-to-resolve bar on every row"></a>
+      <figcaption>Every ticket, with search, filters and CSV export.</figcaption></figure>
+  </div>
+  <div class="points">
+    <section><h2>Working hours, not clock hours</h2><p>Targets skip evenings, weekends and the holidays you list, and stop while a ticket waits on the requester.</p></section>
+    <section><h2>Private by default</h2><p>Staff see only their own tickets; internal notes stay with IT; trying ticket numbers reveals nothing.</p></section>
+    <section><h2>Secure where it matters</h2><p>PBKDF2 passwords, lockout, CSRF tokens, escape-by-default pages, prepared statements, and a strict Content-Security-Policy.</p></section>
+  </div>
+</main>
+<footer class="wrap">By <a href="https://leonard-ccna.github.io/">Leonard Kiprotich</a>, Nairobi. MIT licence.</footer>
+</body>
+</html>

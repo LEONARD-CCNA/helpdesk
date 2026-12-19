@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New ticket | HelpDesk</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/demo.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="static-banner"><p>This is a saved copy of HelpDesk with demo data, so buttons and forms don't do anything. <a href="../index.html">Read about the project</a> or <a href="https://github.com/LEONARD-CCNA/helpdesk#run-it">run it yourself</a>.</p><p class="static-roles">Viewing as Brian from Finance, who raises tickets. Switch to <a href="index.html">Wanjiru, an IT agent</a>.</p></div>
+<a class="skip" href="#">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="brian-tickets.html"><svg class="mark-svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v4a4 4 0 0 0 0 8v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4a4 4 0 0 0 0-8z" fill="currentColor"/><path d="M12 10v12" stroke="#13202c" stroke-width="2" stroke-dasharray="2 2"/></svg><span>HelpDesk</span></a>
+    <nav class="nav" aria-label="Main"><a href="brian-tickets.html">My tickets</a>
+<a href="brian-new.html" aria-current="page">New ticket</a></nav>
+    <div class="who">
+      <span class="who-name">Brian Mwangi<small>Staff</small></span>
+      <a href="#">Password</a>
+      <form method="post" action="#"><input type="hidden" name="_csrf" value="GAXgkSYlE_3-Kl_NGaq-PXq_6eFAHT6ttfz8cEcsfkE"><button type="button" class="linkish">Log out</button></form>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<div class="head"><h1>New ticket</h1></div>
+<form class="new" method="post" action="#">
+  <input type="hidden" name="_csrf" value="GAXgkSYlE_3-Kl_NGaq-PXq_6eFAHT6ttfz8cEcsfkE">
+  
+  <label class="field"><span>Subject</span>
+    <input name="subject" value="" maxlength="200" required placeholder="For example: Printer on the 2nd floor jams on every page">
+  </label>
+  <label class="field"><span>Category</span><select name="category" required><option value="">Choose one</option>
+<option value="1">Accounts and access</option>
+<option value="2">Email</option>
+<option value="3">Hardware</option>
+<option value="4">Network and VPN</option>
+<option value="5">Phones</option>
+<option value="6">Printers</option>
+<option value="7">Software</option>
+<option value="8">Other</option></select></label>
+  <fieldset class="field"><legend>How much is it stopping work?</legend><label class="choice"><input type="radio" name="priority" value="urgent">
+  <span><strong>Urgent</strong> You, or several people, can&#39;t work at all.</span></label>
+<label class="choice"><input type="radio" name="priority" value="high">
+  <span><strong>High</strong> Work is badly slowed and there&#39;s no way around it.</span></label>
+<label class="choice"><input type="radio" name="priority" value="normal" checked>
+  <span><strong>Normal</strong> Something&#39;s wrong, but you can work around it for now.</span></label>
+<label class="choice"><input type="radio" name="priority" value="low">
+  <span><strong>Low</strong> A question, or a request with no hurry.</span></label></fieldset>
+  <label class="field"><span>What happened?</span>
+    <textarea name="description" rows="8" maxlength="10000" required></textarea>
+    <small>What you were doing, what you expected, and what happened instead. Include any error message word for word.</small>
+  </label>
+  <div class="row"><button type="button" class="btn btn-primary">Raise ticket</button>
+  <a href="brian-tickets.html">Cancel</a></div>
+</form>
+</main>
+</body>
+</html>

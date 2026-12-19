@@ -1,0 +1,14 @@
+/* The project page. Shares the app's stylesheet and adds a little layout. */
+.intro { max-width: 760px; padding: 48px 0 24px; }
+.intro h1 { font-size: 2.4rem; margin-bottom: 14px; }
+.intro p { font-size: 1.1rem; color: var(--ink-2); margin: 0 0 14px; }
+.intro .row { margin-top: 22px; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+.shots figure { margin: 0; }
+.shots img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; display: block; }
+.shots figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 8px; }
+.points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-bottom: 56px; }
+.points h2 { margin-bottom: 6px; }
+.points p { margin: 0; color: var(--ink-2); }
+footer.wrap { padding-bottom: 40px; color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 760px) { .shots, .points { grid-template-columns: minmax(0, 1fr); } .intro h1 { font-size: 1.9rem; } }

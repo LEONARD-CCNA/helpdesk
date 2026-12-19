@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | HelpDesk</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/demo.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="static-banner"><p>This is a saved copy of HelpDesk with demo data, so buttons and forms don't do anything. <a href="../index.html">Read about the project</a> or <a href="https://github.com/LEONARD-CCNA/helpdesk#run-it">run it yourself</a>.</p><p class="static-roles">Viewing as Wanjiru, an IT agent. Switch to <a href="brian-tickets.html">Brian from Finance, who raises tickets</a>.</p></div>
+<a class="skip" href="#">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="index.html"><svg class="mark-svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v4a4 4 0 0 0 0 8v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4a4 4 0 0 0 0-8z" fill="currentColor"/><path d="M12 10v12" stroke="#13202c" stroke-width="2" stroke-dasharray="2 2"/></svg><span>HelpDesk</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Dashboard</a>
+<a href="tickets.html">Tickets</a>
+<a href="new.html">New ticket</a></nav>
+    <div class="who">
+      <span class="who-name">Wanjiru Kamau<small>IT agent</small></span>
+      <a href="#">Password</a>
+      <form method="post" action="#"><input type="hidden" name="_csrf" value="L7HdnDEQ5z32WBoCELOZre4cnVMZyV9FuLnQz3WnXBM"><button type="button" class="linkish">Log out</button></form>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<div class="head"><h1>Dashboard</h1><p class="head-meta">Working hours: Monday to Friday, 08:00 to 17:00, Africa/Nairobi time</p></div>
+<nav class="figs" aria-label="Ticket counts"><a class="fig " href="tickets.html"><span class="fig-n">3</span><span class="fig-l">New</span></a>
+<a class="fig " href="tickets.html"><span class="fig-n">5</span><span class="fig-l">Open</span></a>
+<a class="fig " href="tickets.html"><span class="fig-n">2</span><span class="fig-l">Waiting on requester</span></a>
+<a class="fig warn" href="tickets.html"><span class="fig-n">3</span><span class="fig-l">Nobody assigned</span></a>
+<a class="fig " href="tickets.html"><span class="fig-n">4</span><span class="fig-l">Assigned to you</span></a>
+<a class="fig bad" href="tickets.html"><span class="fig-n">1</span><span class="fig-l">Overdue</span></a>
+<a class="fig warn" href="tickets.html"><span class="fig-n">1</span><span class="fig-l">Due soon</span></a></nav>
+<div class="dash">
+  <section class="dash-main">
+    <h2>Needs attention</h2>
+    <div class="table-wrap"><table class="tickets">
+  <thead><tr><th scope="col">Ticket</th><th scope="col">Subject</th><th scope="col">Priority</th>
+  <th scope="col">Assigned to</th><th scope="col">Time to resolve</th></tr></thead>
+  <tbody><tr>
+  <td class="t-num"><a href="ticket-15.html">HD-15</a></td>
+  <td class="t-subj"><a href="ticket-15.html">QuickBooks closes when I open the March bank reconciliation</a><span class="t-who">Overdue, raised by Lucy Chebet</span></td>
+  <td><span class="pri pri-urgent">Urgent</span></td>
+  <td class="t-asg">Otieno Ochieng</td>
+  <td class="t-sla"><span class="sla sla-breached"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Overdue by 1 day 2 h</span></span></td>
+</tr>
+<tr>
+  <td class="t-num"><a href="ticket-19.html">HD-19</a></td>
+  <td class="t-subj"><a href="ticket-19.html">Emails to KRA iTax support bounce back</a><span class="t-who">Due soon, raised by Lucy Chebet</span></td>
+  <td><span class="pri pri-high">High</span></td>
+  <td class="t-asg">Otieno Ochieng</td>
+  <td class="t-sla"><span class="sla sla-at-risk"><span class="runway" aria-hidden="true"><span class="w19"></span></span><span class="sla-text">20 min left</span></span></td>
+</tr>
+<tr>
+  <td class="t-num"><a href="ticket-21.html">HD-21</a></td>
+  <td class="t-subj"><a href="ticket-21.html">Extension 214 has no dial tone</a><span class="t-who">Nobody assigned, raised by Daniel Mutua</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td class="t-asg"><span class="muted">Nobody yet</span></td>
+  <td class="t-sla"><span class="sla sla-on-track"><span class="runway" aria-hidden="true"><span class="w2"></span></span><span class="sla-text">2 days 6 h left</span></span></td>
+</tr>
+<tr>
+  <td class="t-num"><a href="ticket-22.html">HD-22</a></td>
+  <td class="t-subj"><a href="ticket-22.html">Teams calls freeze in the boardroom</a><span class="t-who">Nobody assigned, raised by Kevin Kiprono</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td class="t-asg"><span class="muted">Nobody yet</span></td>
+  <td class="t-sla"><span class="sla sla-on-track"><span class="runway" aria-hidden="true"><span class="w1"></span></span><span class="sla-text">2 days 7 h left</span></span></td>
+</tr>
+<tr>
+  <td class="t-num"><a href="ticket-23.html">HD-23</a></td>
+  <td class="t-subj"><a href="ticket-23.html">Please install Zoom on the reception PC</a><span class="t-who">Nobody assigned, raised by Daniel Mutua</span></td>
+  <td><span class="pri pri-low">Low</span></td>
+  <td class="t-asg"><span class="muted">Nobody yet</span></td>
+  <td class="t-sla"><span class="sla sla-on-track"><span class="runway" aria-hidden="true"><span class="w1"></span></span><span class="sla-text">4 days 7 h left</span></span></td>
+</tr></tbody></table></div>
+  </section>
+  <aside class="dash-side box">
+    <h2>Last 30 days</h2>
+    <dl class="facts">
+      <dt>Tickets raised</dt><dd>26</dd>
+      <dt>Typical time to resolve</dt><dd>5 h 30 min</dd>
+      <dt>Resolved on time</dt><dd>94%</dd>
+    </dl>
+    <h3>By category</h3>
+    <ul class="cats"><li><span class="cat-name">Software</span><span class="cbar" aria-hidden="true"><span class="w20"></span></span><span class="cat-n">7</span></li>
+<li><span class="cat-name">Hardware</span><span class="cbar" aria-hidden="true"><span class="w14"></span></span><span class="cat-n">5</span></li>
+<li><span class="cat-name">Email</span><span class="cbar" aria-hidden="true"><span class="w11"></span></span><span class="cat-n">4</span></li>
+<li><span class="cat-name">Accounts and access</span><span class="cbar" aria-hidden="true"><span class="w9"></span></span><span class="cat-n">3</span></li>
+<li><span class="cat-name">Network and VPN</span><span class="cbar" aria-hidden="true"><span class="w9"></span></span><span class="cat-n">3</span></li>
+<li><span class="cat-name">Phones</span><span class="cbar" aria-hidden="true"><span class="w6"></span></span><span class="cat-n">2</span></li>
+<li><span class="cat-name">Printers</span><span class="cbar" aria-hidden="true"><span class="w6"></span></span><span class="cat-n">2</span></li></ul>
+  </aside>
+</div>
+</main>
+</body>
+</html>

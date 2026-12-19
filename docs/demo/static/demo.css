@@ -1,0 +1,10 @@
+/* Only for the saved demo on GitHub Pages: the banner that says it's a static copy. */
+.static-banner {
+  background: #fcf3dc;
+  border-bottom: 1px solid #dcbc62;
+  padding: 8px 24px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.static-banner p { margin: 0; }
+.static-roles { color: #5d6a77; }

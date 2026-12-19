@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickets | HelpDesk</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/demo.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="static-banner"><p>This is a saved copy of HelpDesk with demo data, so buttons and forms don't do anything. <a href="../index.html">Read about the project</a> or <a href="https://github.com/LEONARD-CCNA/helpdesk#run-it">run it yourself</a>.</p><p class="static-roles">Viewing as Wanjiru, an IT agent. Switch to <a href="brian-tickets.html">Brian from Finance, who raises tickets</a>.</p></div>
+<a class="skip" href="#">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="index.html"><svg class="mark-svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v4a4 4 0 0 0 0 8v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4a4 4 0 0 0 0-8z" fill="currentColor"/><path d="M12 10v12" stroke="#13202c" stroke-width="2" stroke-dasharray="2 2"/></svg><span>HelpDesk</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html">Dashboard</a>
+<a href="tickets.html" aria-current="page">Tickets</a>
+<a href="new.html">New ticket</a></nav>
+    <div class="who">
+      <span class="who-name">Wanjiru Kamau<small>IT agent</small></span>
+      <a href="#">Password</a>
+      <form method="post" action="#"><input type="hidden" name="_csrf" value="L7HdnDEQ5z32WBoCELOZre4cnVMZyV9FuLnQz3WnXBM"><button type="button" class="linkish">Log out</button></form>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<div class="head">
+  <h1>Tickets</h1>
+  <p class="head-meta">26 tickets <a class="export" href="tickets.html">Download as CSV</a></p>
+</div>
+<form class="filters" method="get" action="#" role="search">
+  <label class="f-q"><span>Search</span><input type="search" name="q" value="" placeholder="Subject, description, name or HD-number"></label>
+  <label class="f"><span>Status</span><select name="status"><option value="">Still to do</option>
+<option value="new">New</option>
+<option value="open">Open</option>
+<option value="pending">Waiting on requester</option>
+<option value="resolved">Resolved</option>
+<option value="closed">Closed</option>
+<option value="all" selected>All</option></select></label><label class="f"><span>Priority</span><select name="priority"><option value="" selected>Any priority</option>
+<option value="urgent">Urgent</option>
+<option value="high">High</option>
+<option value="normal">Normal</option>
+<option value="low">Low</option></select></label><label class="f"><span>Category</span><select name="category"><option value="" selected>Any category</option>
+<option value="1">Accounts and access</option>
+<option value="2">Email</option>
+<option value="3">Hardware</option>
+<option value="4">Network and VPN</option>
+<option value="5">Phones</option>
+<option value="6">Printers</option>
+<option value="7">Software</option>
+<option value="8">Other</option></select></label><label class="f"><span>Assigned to</span><select name="assignee"><option value="" selected>Anyone</option>
+<option value="me">Me</option>
+<option value="none">Nobody yet</option>
+<option value="1">Administrator</option>
+<option value="4">Grace Akinyi</option>
+<option value="3">Otieno Ochieng</option></select></label><label class="f"><span>Order</span><select name="sort"><option value="">Due first</option>
+<option value="newest">Newest first</option>
+<option value="updated" selected>Recently updated</option></select></label>
+  <button type="button" class="btn">Show</button>
+</form>
+<div class="table-wrap"><table class="tickets">
+  <thead><tr><th scope="col">Ticket</th><th scope="col">Subject</th><th scope="col">Priority</th>
+  <th scope="col">Status</th><th scope="col">Assigned to</th><th scope="col">Time to resolve</th><th scope="col">Updated</th></tr></thead>
+  <tbody><tr class="row-on-track">
+  <td class="t-num"><a href="ticket-23.html">HD-23</a></td>
+  <td class="t-subj"><a href="ticket-23.html">Please install Zoom on the reception PC</a><span class="t-who">Daniel Mutua, Front office</span></td>
+  <td><span class="pri pri-low">Low</span></td>
+  <td><span class="st st-new">New</span></td>
+  <td class="t-asg"><span class="muted">Nobody yet</span></td>
+  <td class="t-sla"><span class="sla sla-on-track"><span class="runway" aria-hidden="true"><span class="w1"></span></span><span class="sla-text">4 days 7 h left</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-18 13:20" title="Today 13:20">1 h ago</time></td>
+</tr>
+<tr class="row-on-track">
+  <td class="t-num"><a href="ticket-22.html">HD-22</a></td>
+  <td class="t-subj"><a href="ticket-22.html">Teams calls freeze in the boardroom</a><span class="t-who">Kevin Kiprono, Sales</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-new">New</span></td>
+  <td class="t-asg"><span class="muted">Nobody yet</span></td>
+  <td class="t-sla"><span class="sla sla-on-track"><span class="runway" aria-hidden="true"><span class="w1"></span></span><span class="sla-text">2 days 7 h left</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-18 12:45" title="Today 12:45">1 h ago</time></td>
+</tr>
+<tr class="row-on-track">
+  <td class="t-num"><a href="ticket-21.html">HD-21</a></td>
+  <td class="t-subj"><a href="ticket-21.html">Extension 214 has no dial tone</a><span class="t-who">Daniel Mutua, Front office</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-new">New</span></td>
+  <td class="t-asg"><span class="muted">Nobody yet</span></td>
+  <td class="t-sla"><span class="sla sla-on-track"><span class="runway" aria-hidden="true"><span class="w2"></span></span><span class="sla-text">2 days 6 h left</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-18 12:10" title="Today 12:10">2 h ago</time></td>
+</tr>
+<tr class="row-on-track">
+  <td class="t-num"><a href="ticket-20.html">HD-20</a></td>
+  <td class="t-subj"><a href="ticket-20.html">Laptop and email for Faith, new accountant starting Monday</a><span class="t-who">Achieng Atieno, Human resources</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-open">Open</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-on-track"><span class="runway" aria-hidden="true"><span class="w3"></span></span><span class="sla-text">2 days 5 h left</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-18 11:40" title="Today 11:40">3 h ago</time></td>
+</tr>
+<tr class="row-on-track">
+  <td class="t-num"><a href="ticket-16.html">HD-16</a></td>
+  <td class="t-subj"><a href="ticket-16.html">Can&#39;t print payslips: 2nd floor printer shows Offline</a><span class="t-who">Achieng Atieno, Human resources</span></td>
+  <td><span class="pri pri-high">High</span></td>
+  <td><span class="st st-open">Open</span></td>
+  <td class="t-asg">Otieno Ochieng</td>
+  <td class="t-sla"><span class="sla sla-on-track"><span class="runway" aria-hidden="true"><span class="w11"></span></span><span class="sla-text">3 h 50 min left</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-18 10:25" title="Today 10:25">4 h ago</time></td>
+</tr>
+<tr class="row-on-track">
+  <td class="t-num"><a href="ticket-18.html">HD-18</a></td>
+  <td class="t-subj"><a href="ticket-18.html">Laptop trackpad is lifting up and the laptop wobbles</a><span class="t-who">Brian Mwangi, Finance</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-open">Open</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-on-track"><span class="runway" aria-hidden="true"><span class="w4"></span></span><span class="sla-text">2 days 3 h left</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-18 09:55" title="Today 09:55">4 h ago</time></td>
+</tr>
+<tr class="row-paused">
+  <td class="t-num"><a href="ticket-17.html">HD-17</a></td>
+  <td class="t-subj"><a href="ticket-17.html">VPN drops every 20 minutes when I work from home</a><span class="t-who">Kevin Kiprono, Sales</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-pending">Waiting on requester</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-paused"><span class="runway" aria-hidden="true"><span class="w1"></span></span><span class="sla-text">Clock stopped, 2 days 8 h left</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-17 16:30" title="Yesterday 16:30">22 h ago</time></td>
+</tr>
+<tr class="row-at-risk">
+  <td class="t-num"><a href="ticket-19.html">HD-19</a></td>
+  <td class="t-subj"><a href="ticket-19.html">Emails to KRA iTax support bounce back</a><span class="t-who">Lucy Chebet, Finance</span></td>
+  <td><span class="pri pri-high">High</span></td>
+  <td><span class="st st-open">Open</span></td>
+  <td class="t-asg">Otieno Ochieng</td>
+  <td class="t-sla"><span class="sla sla-at-risk"><span class="runway" aria-hidden="true"><span class="w19"></span></span><span class="sla-text">20 min left</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-17 15:40" title="Yesterday 15:40">23 h ago</time></td>
+</tr>
+<tr class="row-missed">
+  <td class="t-num"><a href="ticket-25.html">HD-25</a></td>
+  <td class="t-subj"><a href="ticket-25.html">Boardroom projector doesn&#39;t detect HDMI</a><span class="t-who">Mercy Wambui, Operations</span></td>
+  <td><span class="pri pri-high">High</span></td>
+  <td><span class="st st-resolved">Resolved</span></td>
+  <td class="t-asg">Otieno Ochieng</td>
+  <td class="t-sla"><span class="sla sla-missed"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved late</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-17 13:00" title="Yesterday 13:00">1 day ago</time></td>
+</tr>
+<tr class="row-breached">
+  <td class="t-num"><a href="ticket-15.html">HD-15</a></td>
+  <td class="t-subj"><a href="ticket-15.html">QuickBooks closes when I open the March bank reconciliation</a><span class="t-who">Lucy Chebet, Finance</span></td>
+  <td><span class="pri pri-urgent">Urgent</span></td>
+  <td><span class="st st-open">Open</span></td>
+  <td class="t-asg">Otieno Ochieng</td>
+  <td class="t-sla"><span class="sla sla-breached"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Overdue by 1 day 2 h</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-17 11:30" title="Yesterday 11:30">1 day ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-26.html">HD-26</a></td>
+  <td class="t-subj"><a href="ticket-26.html">Access to the &#39;Tenders 2026&#39; shared folder</a><span class="t-who">Hassan Abdi, Procurement</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-resolved">Resolved</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-16 16:35" title="Wed 16 Dec, 16:35">1 day ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-14.html">HD-14</a></td>
+  <td class="t-subj"><a href="ticket-14.html">Outlook asks for my password every few minutes</a><span class="t-who">Brian Mwangi, Finance</span></td>
+  <td><span class="pri pri-high">High</span></td>
+  <td><span class="st st-resolved">Resolved</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-16 16:00" title="Wed 16 Dec, 16:00">1 day ago</time></td>
+</tr>
+<tr class="row-paused">
+  <td class="t-num"><a href="ticket-24.html">HD-24</a></td>
+  <td class="t-subj"><a href="ticket-24.html">M-Pesa statement export shows strange characters in Excel</a><span class="t-who">Brian Mwangi, Finance</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-pending">Waiting on requester</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-paused"><span class="runway" aria-hidden="true"><span class="w1"></span></span><span class="sla-text">Clock stopped, 2 days 7 h left</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-16 11:10" title="Wed 16 Dec, 11:10">2 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-13.html">HD-13</a></td>
+  <td class="t-subj"><a href="ticket-13.html">Email from &quot;Safaricom&quot; asking me to verify my M-Pesa account</a><span class="t-who">Mercy Wambui, Operations</span></td>
+  <td><span class="pri pri-high">High</span></td>
+  <td><span class="st st-resolved">Resolved</span></td>
+  <td class="t-asg">Otieno Ochieng</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-15 10:30" title="Tue 15 Dec, 10:30">3 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-12.html">HD-12</a></td>
+  <td class="t-subj"><a href="ticket-12.html">Wi-Fi password for visitors</a><span class="t-who">Hassan Abdi, Procurement</span></td>
+  <td><span class="pri pri-low">Low</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  <td class="t-asg">Otieno Ochieng</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-15 10:20" title="Tue 15 Dec, 10:20">3 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-11.html">HD-11</a></td>
+  <td class="t-subj"><a href="ticket-11.html">Payslip PDFs are password protected with the wrong password</a><span class="t-who">Achieng Atieno, Human resources</span></td>
+  <td><span class="pri pri-high">High</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  <td class="t-asg">Otieno Ochieng</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-13 12:20" title="Sun 13 Dec, 12:20">5 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-9.html">HD-9</a></td>
+  <td class="t-subj"><a href="ticket-9.html">Second monitor flickers</a><span class="t-who">Brian Mwangi, Finance</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-09 18:40" title="Wed 9 Dec, 18:40">8 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-10.html">HD-10</a></td>
+  <td class="t-subj"><a href="ticket-10.html">Email signature shows the old address</a><span class="t-who">Mercy Wambui, Operations</span></td>
+  <td><span class="pri pri-low">Low</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-08 17:20" title="Tue 8 Dec, 17:20">9 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-8.html">HD-8</a></td>
+  <td class="t-subj"><a href="ticket-8.html">Need access to the sales dashboard</a><span class="t-who">Kevin Kiprono, Sales</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-06 13:30" title="Sun 6 Dec, 13:30">12 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-6.html">HD-6</a></td>
+  <td class="t-subj"><a href="ticket-6.html">Reception phone shows the wrong time</a><span class="t-who">Daniel Mutua, Front office</span></td>
+  <td><span class="pri pri-low">Low</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-01 19:20" title="Tue 1 Dec, 19:20">16 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-7.html">HD-7</a></td>
+  <td class="t-subj"><a href="ticket-7.html">Bank portal token app won&#39;t install</a><span class="t-who">Lucy Chebet, Finance</span></td>
+  <td><span class="pri pri-high">High</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  <td class="t-asg">Otieno Ochieng</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-01 14:50" title="Tue 1 Dec, 14:50">16 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-5.html">HD-5</a></td>
+  <td class="t-subj"><a href="ticket-5.html">Can&#39;t open supplier PDFs in the browser</a><span class="t-who">Hassan Abdi, Procurement</span></td>
+  <td><span class="pri pri-low">Low</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-12-01 00:20" title="Tue 1 Dec, 00:20">17 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-4.html">HD-4</a></td>
+  <td class="t-subj"><a href="ticket-4.html">Printer in Operations prints blank pages</a><span class="t-who">Mercy Wambui, Operations</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-11-29 13:40" title="Sun 29 Nov, 13:40">19 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-3.html">HD-3</a></td>
+  <td class="t-subj"><a href="ticket-3.html">Laptop charger stopped working</a><span class="t-who">Kevin Kiprono, Sales</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  <td class="t-asg">Wanjiru Kamau</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-11-24 16:20" title="Tue 24 Nov, 16:20">23 days ago</time></td>
+</tr>
+<tr class="row-met">
+  <td class="t-num"><a href="ticket-2.html">HD-2</a></td>
+  <td class="t-subj"><a href="ticket-2.html">Add Faith to the HR shared mailbox</a><span class="t-who">Achieng Atieno, Human resources</span></td>
+  <td><span class="pri pri-normal">Normal</span></td>
+  <td><span class="st st-closed">Closed</span></td>
+  <td class="t-asg">Otieno Ochieng</td>
+  <td class="t-sla"><span class="sla sla-met"><span class="runway" aria-hidden="true"><span class="w20"></span></span><span class="sla-text">Resolved on time</span></span></td>
+  <td class="t-upd"><time datetime="2026-11-24 14:20" title="Tue 24 Nov, 14:20">24 days ago</time></td>
+</tr></tbody>
+</table></div>
+<nav class="pager" aria-label="Pages"><span>Page 1 of 2</span><a rel="next" href="tickets.html">Next</a></nav>
+</main>
+</body>
+</html>

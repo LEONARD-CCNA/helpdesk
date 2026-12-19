@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts | HelpDesk</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/demo.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="static-banner"><p>This is a saved copy of HelpDesk with demo data, so buttons and forms don't do anything. <a href="../index.html">Read about the project</a> or <a href="https://github.com/LEONARD-CCNA/helpdesk#run-it">run it yourself</a>.</p><p class="static-roles">Viewing as an admin. Switch to <a href="index.html">Wanjiru, an IT agent</a>.</p></div>
+<a class="skip" href="#">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="index.html"><svg class="mark-svg" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v4a4 4 0 0 0 0 8v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4a4 4 0 0 0 0-8z" fill="currentColor"/><path d="M12 10v12" stroke="#13202c" stroke-width="2" stroke-dasharray="2 2"/></svg><span>HelpDesk</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html">Dashboard</a>
+<a href="tickets.html">Tickets</a>
+<a href="new.html">New ticket</a>
+<a href="accounts.html" aria-current="page">Accounts</a></nav>
+    <div class="who">
+      <span class="who-name">Administrator<small>Admin</small></span>
+      <a href="#">Password</a>
+      <form method="post" action="#"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU"><button type="button" class="linkish">Log out</button></form>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<div class="head"><h1>Accounts</h1><p class="head-meta">11 accounts</p></div>
+
+
+<div class="table-wrap"><table class="users">
+  <thead><tr><th scope="col">Name</th><th scope="col">Department</th><th scope="col">Role</th>
+  <th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+  <tbody><tr class="">
+  <td><strong>Administrator</strong><span class="t-who">admin@example.co.ke</span></td>
+  <td>IT</td>
+  <td>Admin</td>
+  <td>Active</td>
+  <td class="acts"><span class="muted">This is you</span></td>
+</tr>
+<tr class="">
+  <td><strong>Grace Akinyi</strong><span class="t-who">grace@example.co.ke</span></td>
+  <td>IT</td>
+  <td>Admin</td>
+  <td>Active</td>
+  <td class="acts"><form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <label class="sr" for="role4">Role for Grace Akinyi</label>
+  <select id="role4" name="role"><option value="requester">Staff</option>
+<option value="agent">IT agent</option>
+<option value="admin" selected>Admin</option></select><button type="button" class="btn btn-small">Save</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <button type="button" class="btn btn-small btn-quiet">Reset password</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <input type="hidden" name="active" value="false">
+  <button type="button" class="btn btn-small btn-quiet">Deactivate</button></form></td>
+</tr>
+<tr class="">
+  <td><strong>Otieno Ochieng</strong><span class="t-who">otieno@example.co.ke</span></td>
+  <td>IT</td>
+  <td>IT agent</td>
+  <td>Active</td>
+  <td class="acts"><form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <label class="sr" for="role3">Role for Otieno Ochieng</label>
+  <select id="role3" name="role"><option value="requester">Staff</option>
+<option value="agent" selected>IT agent</option>
+<option value="admin">Admin</option></select><button type="button" class="btn btn-small">Save</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <button type="button" class="btn btn-small btn-quiet">Reset password</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <input type="hidden" name="active" value="false">
+  <button type="button" class="btn btn-small btn-quiet">Deactivate</button></form></td>
+</tr>
+<tr class="">
+  <td><strong>Wanjiru Kamau</strong><span class="t-who">wanjiru@example.co.ke</span></td>
+  <td>IT</td>
+  <td>IT agent</td>
+  <td>Active</td>
+  <td class="acts"><form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <label class="sr" for="role2">Role for Wanjiru Kamau</label>
+  <select id="role2" name="role"><option value="requester">Staff</option>
+<option value="agent" selected>IT agent</option>
+<option value="admin">Admin</option></select><button type="button" class="btn btn-small">Save</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <button type="button" class="btn btn-small btn-quiet">Reset password</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <input type="hidden" name="active" value="false">
+  <button type="button" class="btn btn-small btn-quiet">Deactivate</button></form></td>
+</tr>
+<tr class="">
+  <td><strong>Achieng Atieno</strong><span class="t-who">achieng@example.co.ke</span></td>
+  <td>Human resources</td>
+  <td>Staff</td>
+  <td>Active</td>
+  <td class="acts"><form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <label class="sr" for="role7">Role for Achieng Atieno</label>
+  <select id="role7" name="role"><option value="requester" selected>Staff</option>
+<option value="agent">IT agent</option>
+<option value="admin">Admin</option></select><button type="button" class="btn btn-small">Save</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <button type="button" class="btn btn-small btn-quiet">Reset password</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <input type="hidden" name="active" value="false">
+  <button type="button" class="btn btn-small btn-quiet">Deactivate</button></form></td>
+</tr>
+<tr class="">
+  <td><strong>Brian Mwangi</strong><span class="t-who">brian@example.co.ke</span></td>
+  <td>Finance</td>
+  <td>Staff</td>
+  <td>Active</td>
+  <td class="acts"><form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <label class="sr" for="role5">Role for Brian Mwangi</label>
+  <select id="role5" name="role"><option value="requester" selected>Staff</option>
+<option value="agent">IT agent</option>
+<option value="admin">Admin</option></select><button type="button" class="btn btn-small">Save</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <button type="button" class="btn btn-small btn-quiet">Reset password</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <input type="hidden" name="active" value="false">
+  <button type="button" class="btn btn-small btn-quiet">Deactivate</button></form></td>
+</tr>
+<tr class="">
+  <td><strong>Daniel Mutua</strong><span class="t-who">daniel@example.co.ke</span></td>
+  <td>Front office</td>
+  <td>Staff</td>
+  <td>Active</td>
+  <td class="acts"><form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <label class="sr" for="role10">Role for Daniel Mutua</label>
+  <select id="role10" name="role"><option value="requester" selected>Staff</option>
+<option value="agent">IT agent</option>
+<option value="admin">Admin</option></select><button type="button" class="btn btn-small">Save</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <button type="button" class="btn btn-small btn-quiet">Reset password</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <input type="hidden" name="active" value="false">
+  <button type="button" class="btn btn-small btn-quiet">Deactivate</button></form></td>
+</tr>
+<tr class="">
+  <td><strong>Hassan Abdi</strong><span class="t-who">hassan@example.co.ke</span></td>
+  <td>Procurement</td>
+  <td>Staff</td>
+  <td>Active</td>
+  <td class="acts"><form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <label class="sr" for="role11">Role for Hassan Abdi</label>
+  <select id="role11" name="role"><option value="requester" selected>Staff</option>
+<option value="agent">IT agent</option>
+<option value="admin">Admin</option></select><button type="button" class="btn btn-small">Save</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <button type="button" class="btn btn-small btn-quiet">Reset password</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <input type="hidden" name="active" value="false">
+  <button type="button" class="btn btn-small btn-quiet">Deactivate</button></form></td>
+</tr>
+<tr class="">
+  <td><strong>Kevin Kiprono</strong><span class="t-who">kevin@example.co.ke</span></td>
+  <td>Sales</td>
+  <td>Staff</td>
+  <td>Active</td>
+  <td class="acts"><form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <label class="sr" for="role8">Role for Kevin Kiprono</label>
+  <select id="role8" name="role"><option value="requester" selected>Staff</option>
+<option value="agent">IT agent</option>
+<option value="admin">Admin</option></select><button type="button" class="btn btn-small">Save</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <button type="button" class="btn btn-small btn-quiet">Reset password</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <input type="hidden" name="active" value="false">
+  <button type="button" class="btn btn-small btn-quiet">Deactivate</button></form></td>
+</tr>
+<tr class="">
+  <td><strong>Lucy Chebet</strong><span class="t-who">lucy@example.co.ke</span></td>
+  <td>Finance</td>
+  <td>Staff</td>
+  <td>Active</td>
+  <td class="acts"><form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <label class="sr" for="role6">Role for Lucy Chebet</label>
+  <select id="role6" name="role"><option value="requester" selected>Staff</option>
+<option value="agent">IT agent</option>
+<option value="admin">Admin</option></select><button type="button" class="btn btn-small">Save</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <button type="button" class="btn btn-small btn-quiet">Reset password</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <input type="hidden" name="active" value="false">
+  <button type="button" class="btn btn-small btn-quiet">Deactivate</button></form></td>
+</tr>
+<tr class="">
+  <td><strong>Mercy Wambui</strong><span class="t-who">mercy@example.co.ke</span></td>
+  <td>Operations</td>
+  <td>Staff</td>
+  <td>Active</td>
+  <td class="acts"><form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <label class="sr" for="role9">Role for Mercy Wambui</label>
+  <select id="role9" name="role"><option value="requester" selected>Staff</option>
+<option value="agent">IT agent</option>
+<option value="admin">Admin</option></select><button type="button" class="btn btn-small">Save</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <button type="button" class="btn btn-small btn-quiet">Reset password</button></form>
+<form method="post" action="#" class="inline"><input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+  <input type="hidden" name="active" value="false">
+  <button type="button" class="btn btn-small btn-quiet">Deactivate</button></form></td>
+</tr></tbody>
+</table></div>
+<section class="box add-user">
+  <h2>Add an account</h2>
+  <form method="post" action="#" class="grid-form">
+    <input type="hidden" name="_csrf" value="BHFykCRmJ0CruEpEuSDgc573Ru5ZVaegiIs3WZ7f2dU">
+    <label class="field"><span>Name</span><input name="name" maxlength="120" required></label>
+    <label class="field"><span>Work email</span><input type="email" name="email" maxlength="190" required></label>
+    <label class="field"><span>Department</span><input name="department" maxlength="80"></label>
+    <label class="field"><span>Role</span><select name="role"><option value="requester" selected>Staff</option>
+<option value="agent">IT agent</option>
+<option value="admin">Admin</option></select></label>
+    <button type="button" class="btn btn-primary">Add account</button>
+  </form>
+  <p class="hint">Staff raise tickets and see their own. IT agents see and work every ticket. Admins also manage accounts.</p>
+</section>
+</main>
+</body>
+</html>

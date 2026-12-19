@@ -1,0 +1,36 @@
+# Runs HelpDesk with MySQL 8.4 and the demo office: docker compose up --build, then open http://localhost:8080.
+# The passwords below are for trying it on your own machine. Set real ones (in a .env file) for anything else.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: helpdesk
+      MYSQL_USER: helpdesk
+      MYSQL_PASSWORD: ${DB_PASSWORD:-local-only-db-password}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-local-only-root-password}
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      HELPDESK_DB_URL: jdbc:mysql://db:3306/helpdesk
+      HELPDESK_DB_USER: helpdesk
+      HELPDESK_DB_PASSWORD: ${DB_PASSWORD:-local-only-db-password}
+      HELPDESK_DEMO: ${HELPDESK_DEMO:-true}
+      HELPDESK_ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.co.ke}
+      HELPDESK_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-helpdesk-demo-2026}
+      HELPDESK_HOLIDAYS: ${HELPDESK_HOLIDAYS:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db:

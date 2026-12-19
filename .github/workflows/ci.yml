@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests on H2 (MySQL mode)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: mvn -B -ntp verify
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-reports-h2
+          path: target/surefire-reports
+
+  mysql:
+    name: Tests on MySQL 8.4
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-password
+          MYSQL_DATABASE: helpdesk_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Run every test against MySQL
+        run: mvn -B -ntp test
+        env:
+          HELPDESK_TEST_DB_URL: jdbc:mysql://127.0.0.1:3306/helpdesk_test
+          HELPDESK_TEST_DB_USER: root
+          HELPDESK_TEST_DB_PASSWORD: ci-only-password
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-reports-mysql
+          path: target/surefire-reports
+
+  docker:
+    name: Docker Compose smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the app with MySQL
+        run: docker compose up -d --build
+      - name: Wait for it to answer
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8080/health; then echo; exit 0; fi
+            sleep 3
+          done
+          docker compose logs app
+          exit 1
+      - name: Log in as the demo agent and open the dashboard
+        run: tools/smoke-test.sh http://localhost:8080
+      - name: Show the app's log
+        if: always()
+        run: docker compose logs app
+      - run: docker compose down -v
+        if: always()
