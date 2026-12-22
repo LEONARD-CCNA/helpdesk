@@ -25,8 +25,15 @@ public final class BusinessHours {
     private final LocalTime open;
     private final LocalTime close;
     private final Set<LocalDate> holidays;
+    private final boolean kenyaHolidays;
 
     public BusinessHours(ZoneId zone, Set<DayOfWeek> days, LocalTime open, LocalTime close, Set<LocalDate> holidays) {
+        this(zone, days, open, close, holidays, false);
+    }
+
+    /** With {@code kenyaHolidays}, the days in {@link KenyaHolidays} are skipped as well as the ones listed. */
+    public BusinessHours(ZoneId zone, Set<DayOfWeek> days, LocalTime open, LocalTime close, Set<LocalDate> holidays,
+                         boolean kenyaHolidays) {
         if (!open.isBefore(close)) {
             throw new IllegalArgumentException("Opening time " + open + " must be before closing time " + close);
         }
@@ -38,6 +45,7 @@ public final class BusinessHours {
         this.open = open;
         this.close = close;
         this.holidays = new TreeSet<>(holidays);
+        this.kenyaHolidays = kenyaHolidays;
     }
 
     /** Monday to Friday, 08:00 to 17:00, Nairobi time, no holidays. */
@@ -48,7 +56,8 @@ public final class BusinessHours {
 
     /**
      * Parses settings like {@code MON-FRI 08:00-17:00} and a comma-separated list of holidays
-     * ({@code 2026-12-25,2026-12-26}).
+     * ({@code 2026-12-25,2026-12-26}). The word {@code KENYA} in that list stands for Kenya's public holidays,
+     * every year: {@code KENYA,2027-03-10}.
      */
     public static BusinessHours parse(String zone, String hours, String holidays) {
         String[] parts = hours.trim().split("\\s+");
@@ -70,14 +79,18 @@ public final class BusinessHours {
             throw new IllegalArgumentException("Working hours look like 'MON-FRI 08:00-17:00', not '" + hours + "'");
         }
         Set<LocalDate> off = new TreeSet<>();
+        boolean kenya = false;
         if (holidays != null) {
             for (String h : holidays.split(",")) {
-                if (!h.isBlank()) {
+                if (h.trim().equalsIgnoreCase("KENYA")) {
+                    kenya = true;
+                } else if (!h.isBlank()) {
                     off.add(LocalDate.parse(h.trim()));
                 }
             }
         }
-        return new BusinessHours(ZoneId.of(zone), days, LocalTime.parse(times[0]), LocalTime.parse(times[1]), off);
+        return new BusinessHours(ZoneId.of(zone), days, LocalTime.parse(times[0]), LocalTime.parse(times[1]), off,
+                kenya);
     }
 
     private static DayOfWeek day(String s) {
@@ -99,7 +112,8 @@ public final class BusinessHours {
     }
 
     public boolean isWorkingDay(LocalDate date) {
-        return days.contains(date.getDayOfWeek()) && !holidays.contains(date);
+        return days.contains(date.getDayOfWeek()) && !holidays.contains(date)
+                && !(kenyaHolidays && KenyaHolidays.isHoliday(date));
     }
 
     /** The moment that is {@code minutes} working minutes after {@code start}. */
@@ -160,7 +174,16 @@ public final class BusinessHours {
                 : isRun(list) ? name(list.getFirst()) + " to " + name(list.getLast())
                 : String.join(", ", list.stream().map(BusinessHours::name).toList());
         return d + ", " + open + " to " + close + ", " + zone.getId() + " time"
-                + (holidays.isEmpty() ? "" : ", except " + holidays.size() + (holidays.size() == 1 ? " holiday" : " holidays"));
+                + describeHolidays();
+    }
+
+    private String describeHolidays() {
+        String listed = holidays.isEmpty() ? "" : holidays.size() + (kenyaHolidays ? " more " : " ")
+                + (holidays.size() == 1 ? "holiday" : "holidays");
+        if (kenyaHolidays) {
+            return ", except Kenya's public holidays" + (listed.isEmpty() ? "" : " and " + listed);
+        }
+        return listed.isEmpty() ? "" : ", except " + listed;
     }
 
     private static boolean isRun(List<DayOfWeek> days) {
@@ -178,6 +201,7 @@ public final class BusinessHours {
 
     @Override
     public String toString() {
-        return days + " " + open + "-" + close + " " + zone + (holidays.isEmpty() ? "" : ", holidays " + holidays);
+        return days + " " + open + "-" + close + " " + zone + (kenyaHolidays ? ", Kenya's public holidays" : "")
+                + (holidays.isEmpty() ? "" : ", holidays " + holidays);
     }
 }

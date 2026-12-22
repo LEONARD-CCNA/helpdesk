@@ -19,7 +19,7 @@ IT help desk tickets for a small office. Staff raise problems and follow them in
 
 ## Service targets count working hours
 
-A ticket raised at 16:30 on Friday with four hours to go isn't due at 20:30 on Friday; it's due at 11:30 on Monday. Targets count only the office's working hours (Monday to Friday, 08:00 to 17:00 Nairobi time by default, with public holidays you list), and the clock stops while a ticket is waiting on the requester.
+A ticket raised at 16:30 on Friday with four hours to go isn't due at 20:30 on Friday; it's due at 11:30 on Monday. Targets count only the office's working hours (Monday to Friday, 08:00 to 17:00 Nairobi time by default, with Kenya's public holidays and any other dates you list left out), and the clock stops while a ticket is waiting on the requester.
 
 | Priority | First reply within | Resolved within | Meant for |
 |---|---|---|---|
@@ -67,7 +67,7 @@ The schema is created and kept up to date at startup. On first start, an admin a
 | `HELPDESK_PORT` | `8080` | |
 | `HELPDESK_TIMEZONE` | `Africa/Nairobi` | The office's time zone |
 | `HELPDESK_HOURS` | `MON-FRI 08:00-17:00` | Working days and hours |
-| `HELPDESK_HOLIDAYS` | none | Dates to skip, like `2026-12-25,2026-12-26,2027-01-01` |
+| `HELPDESK_HOLIDAYS` | none | Days to skip. `KENYA` stands for Kenya's public holidays every year, including Easter and the Monday after a holiday that falls on a Sunday. Add other dates, such as Idd-ul-Fitr, after it: `KENYA,2027-03-10` |
 | `HELPDESK_AUTO_CLOSE_DAYS` | `3` | Working days before a resolved ticket closes itself |
 | `HELPDESK_ADMIN_EMAIL`, `HELPDESK_ADMIN_PASSWORD` | `admin@example.com`, generated | The first admin account |
 | `HELPDESK_SECURE_COOKIES` | `false` | Set to `true` behind HTTPS |
@@ -94,7 +94,7 @@ There's no framework: requests go through three filters (security headers, CSRF 
 
 ## Tests
 
-75 tests run on every push, three ways:
+78 tests run on every push, three ways:
 
 - **On H2 in MySQL mode** (`mvn test`, no database needed): unit tests for working-hours maths, targets, the status workflow, password hashing and lockout, and escaping; service tests against a database; and end-to-end tests that start the real app on a free port and use it over HTTP like a browser. The end-to-end tests check session fixation, CSRF, other people's tickets, escaping, open redirects, deactivation, CSV formulas, lockout and two people editing one ticket.
 - **On MySQL 8.4**: CI runs every test again against a real MySQL server.

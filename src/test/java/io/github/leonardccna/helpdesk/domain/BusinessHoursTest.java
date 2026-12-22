@@ -87,4 +87,38 @@ class BusinessHoursTest {
         assertThrows(IllegalArgumentException.class, () -> BusinessHours.parse("Africa/Nairobi", "XYZ 08:00-17:00", ""));
         assertThrows(IllegalArgumentException.class, () -> office.add(Instant.EPOCH, -1));
     }
+
+    @Test
+    void knowsKenyasPublicHolidays() {
+        assertEquals(LocalDate.of(2026, 4, 5), KenyaHolidays.easterSunday(2026));
+        assertEquals(LocalDate.of(2027, 3, 28), KenyaHolidays.easterSunday(2027));
+        assertEquals(LocalDate.of(2038, 4, 25), KenyaHolidays.easterSunday(2038));   // as late as it gets
+        assertTrue(KenyaHolidays.isHoliday(LocalDate.of(2027, 3, 26)));              // Good Friday
+        assertTrue(KenyaHolidays.isHoliday(LocalDate.of(2027, 3, 29)));              // Easter Monday
+        assertTrue(KenyaHolidays.isHoliday(LocalDate.of(2026, 10, 20)));             // Mashujaa Day
+        assertFalse(KenyaHolidays.isHoliday(LocalDate.of(2026, 10, 21)));
+    }
+
+    @Test
+    void aHolidayOnASundayMovesToTheNextDayThatIsntOne() {
+        // 10 October 2027 is a Sunday, so Monday is off. Christmas 2022 was a Sunday and Monday was already Boxing
+        // Day, so Tuesday 27th was the day given.
+        assertTrue(KenyaHolidays.isHoliday(LocalDate.of(2027, 10, 11)));
+        assertTrue(KenyaHolidays.isHoliday(LocalDate.of(2022, 12, 27)));
+        assertFalse(KenyaHolidays.isHoliday(LocalDate.of(2026, 12, 28)));
+    }
+
+    @Test
+    void theWordKenyaTurnsPublicHolidaysOn() {
+        BusinessHours h = BusinessHours.parse("Africa/Nairobi", "MON-FRI 08:00-17:00", "Kenya, 2027-03-10");
+        assertFalse(h.isWorkingDay(LocalDate.of(2026, 12, 25)));
+        assertFalse(h.isWorkingDay(LocalDate.of(2027, 1, 1)));
+        assertFalse(h.isWorkingDay(LocalDate.of(2027, 3, 10)));
+        assertTrue(h.isWorkingDay(LocalDate.of(2026, 12, 24)));
+        // Thursday 24 December 16:00 + 2 hours: Christmas Friday, then the weekend, so Monday 09:00.
+        assertEquals(at(2026, 12, 28, 9, 0), h.add(at(2026, 12, 24, 16, 0), 120));
+        assertEquals("Monday to Friday, 08:00 to 17:00, Africa/Nairobi time, except Kenya's public holidays and 1 more holiday",
+                h.describe());
+        assertTrue(office.isWorkingDay(LocalDate.of(2026, 12, 25)), "only when asked for");
+    }
 }
